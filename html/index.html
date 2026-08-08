@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang ="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мой первый проект Podman+RHEL</title>
+    <style>
+	body { fobt-family: Arial, sans-serif; text-align: center; padding:50px; background: #f4f4f4; }
+	h1 { color: #2c3e50; }
+	.container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container">
+	<h1> Проект работает!</h1>
+	<p> Простой статеческий сайт, запущенный в контейнере Podman на RHEL</p>
+	<p><strong>Дата-время сервера:</strong> <b id="date"></b></p>
+	<hr>
+	<p><em>Первый проект для портфолио * Автоматизированный запуск через systemd * Настроен volume</em>
+     </div>
+     
+     <script>
+	function updateDate() {
+		const now = new Date();
+		const options = {
+			day: '2-digit',
+			month: '2-digit',
+			year: 'numeric',
+			hour: '2-digit',
+			minute: '2-digit',
+			second: '2-digit'
+		};
+	document.getElementById('date').innerText = now.toLocaleString('ru-RU', options);
+	}
+
+	updateDate();
+	setInternal(updateDate, 1000);
+     </script>
+</body>
+</html>
